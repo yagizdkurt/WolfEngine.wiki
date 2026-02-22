@@ -21,7 +21,7 @@
 ---
 
 **Component System**
-- [[Transform Component](https://claude.ai/chat/Transform-Component)](Transform-Component)
+- [[Transform]]
 - [[Sprite Component](https://claude.ai/chat/Sprite-Component)](Sprite-Component)
 
 ---
