@@ -36,6 +36,19 @@ public:
 
 You should never add a constructor or deconstructor to your derived class. Construction and Deconstruction is spesifically handled by the engine for registry purposes. If you add your own constructor or deconstructor you can broke these systems. So if you need a constructor use Start() and if you ever need a deconstructor create a End() function which handles quit states before calling GameObject::DestroyGameObject(this) .
 
+```cpp
+// ✅ Correct
+void EndThisObjectOrSmth(){
+// Your deconstruction here
+GameObject::DestroyGameObject(enemy);
+}
+
+// ❌ Wrong — registry still holds a dangling pointer
+ ~Enemy(){
+//stuff
+}
+```
+
 ---
 
 ## Creating a GameObject
