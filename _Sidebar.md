@@ -13,7 +13,7 @@
 **Core Systems**
 - [[WolfEngine](https://claude.ai/chat/WolfEngine-Class)](WolfEngine-Class)
 - [[Game Objects](https://claude.ai/chat/Game-Objects)](Game-Objects)
-- [[Input](https://claude.ai/chat/Input)](Input)
+- [[Input]]
 - [[Camera](https://claude.ai/chat/Camera)](Camera)
 - [[Save/Load](https://claude.ai/chat/Save-Load)](Save-Load)
 - [[Sound](https://claude.ai/chat/Sound)](Sound)
@@ -44,8 +44,7 @@
 - [[General Settings](https://claude.ai/chat/General-Settings)](General-Settings)
 - [[Pin Definitions](https://claude.ai/chat/Pin-Definitions)](Pin-Definitions)
 - [[Render Layers](https://claude.ai/chat/Render-Layers)](Render-Layers)
-- [[Input Settings](https://claude.ai/chat/Input-Settings)](Input-Settings)
-
+- [[Input Settings]]
 ---
 
 **Interfaces**
