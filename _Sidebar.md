@@ -30,6 +30,7 @@
 - [[Renderer]]
 - [[How To Setup Graphics]]
 - [[Palette]]
+- [[But How To Create Good Sprites!?]]
 
 ---
 
