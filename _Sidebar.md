@@ -41,7 +41,7 @@
 ---
 
 **Engine Settings**
-- [[General Settings](https://claude.ai/chat/General-Settings)](General-Settings)
+- [[Settings]]
 - [[Pin Definitions](https://claude.ai/chat/Pin-Definitions)](Pin-Definitions)
 - [[Render Layers](https://claude.ai/chat/Render-Layers)](Render-Layers)
 - [[Input Settings]]
