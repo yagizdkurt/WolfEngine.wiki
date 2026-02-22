@@ -126,14 +126,27 @@ sprite.setVisible(true);   // visible again
 
 ---
 
-## Getters
+## Swapping Pixel Data
+
+To animate a sprite or change its appearance without recreating it, use `setPixels()` to swap the pixel data pointer at runtime:
+```cpp
+sprite.setPixels(CoinB);  // swap to frame B
+sprite.setPixels(CoinA);  // swap back to frame A
+```
+
+This is the correct way to implement frame-based animation — it is just a pointer swap with no allocation or renderer registration changes.
 
 ```cpp
-sprite.isVisible();    // bool
-sprite.getRotation();  // Rotation
-sprite.getLayer();     // int
-sprite.getSize();      // int
+void Update() override {
+    m_timer++;
+    if (m_timer % 30 < 15)
+        sprite.setPixels(CoinA);
+    else
+        sprite.setPixels(CoinB);
+}
 ```
+
+> **Note:** Never reassign a `Sprite` member with `= Sprite(...)` at runtime — this will cause double registration with the renderer and potential dangling pointers.
 
 ---
 
@@ -141,4 +154,13 @@ sprite.getSize();      // int
 
 A GameObject cannot have multiple sprite components but it can have multiple sprites since sprite component is only holding a pointer. You can switch the pointer when you need and its allmost free at runtime. [[Animation]] system allready uses this to animate objects.
 
+---
+
+## Getters
+
+```cpp
+sprite.isVisible();    // bool
+sprite.getRotation();  // Rotation
+sprite.getLayer();     // int
+sprite.getSize();      // int
 ```
