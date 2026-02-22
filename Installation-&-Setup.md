@@ -33,9 +33,12 @@ src/
 
 Every WolfEngine project follows the same three-step structure:
 
-1 - Define your gameobjects, systems, UI etc.
+1 - Define your gameobjects, systems, UI etc. -> check [[GameObject]]
+
 2 - Initialize your engine.
+
 3 - Register/Create your objects/systems.
+
 4 - Start the game.
 
 ```cpp
