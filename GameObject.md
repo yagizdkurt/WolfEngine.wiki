@@ -76,7 +76,7 @@ Called every frame by the engine for all active objects. Put your game logic her
 void Update() override {
     transform.position.x += 1;  // move right every frame
 }
-
+```
 ---
 
 ## Adding a Sprite
