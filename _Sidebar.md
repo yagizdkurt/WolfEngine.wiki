@@ -1,52 +1,39 @@
-## 🐺 WolfEngine
-[Home](Home)
-
+## WolfEngine
+[[Home]]
 ---
-
-**🚀 Getting Started**
-- [⚙️ Installation & Setup](Installation-and-Setup)
-- [🎮 Your First Game Object](Your-First-Game-Object)
-
+**Getting Started**
+- [[Installation & Setup]]
+- [[First GameObject]]
 ---
-
-**🔧 Core Systems**
-- [🏠 Engine](WolfEngine-Class)
-- [🧱 Game Objects](Game-Objects)
-- [🕹️ Input](Input)
-- [📷 Camera](Camera)
-- [💾 Save / Load](Save-Load)
-- [🔊 Sound](Sound)
-
+**Core Systems**
+- [bla](Engine)
+- [[GameObject]]
+- [[Input]]
+- [[Camera]]
+- [[Save/Load]]
+- [[Sound]]
 ---
-
-**🧩 Component System**
-- [📐 Transform](Transform-Component)
-- [🖼️ Sprite](Sprite-Component)
-
+**Component System**
+- [[Transform]]
+- [[Sprite]]
 ---
-
-**🎨 Graphics**
-- [⚡ Renderer](Renderer)
-- [🗂️ Sprites & Layers](Sprites-and-Layers)
-- [🎨 Palette System](Palette-System)
-
+**Graphics**
+- [[Renderer]]
+- [[How To Setup Graphics]]
+- [[Palette]]
+- [[But How To Create Good Sprites!?]]
 ---
-
-**🖥️ UI System**
-- [🗂️ UI Manager](UIManager)
-- [🏷️ UI Label](UILabel)
-- [✏️ Custom UI Elements](Creating-Custom-UI-Elements)
-
+**UI System**
+- [[UI Manager]]
+- [[UI Label Element]]
+- [[Custom UI Elements]]
 ---
-
-**⚙️ Engine Settings**
-- [🔩 General Settings](General-Settings)
-- [📌 Pin Definitions](Pin-Definitions)
-- [🗃️ Render Layers](Render-Layers)
-- [🎛️ Input Settings](Input-Settings)
-
+**Engine Settings**
+- [[Settings]]
+- [[Pin Definitions]]
+- [[Render Layers]]
+- [[Input Settings]]
 ---
-
-**🔌 Interfaces**
-- [💿 EEPROM](EEPROM)
-- [🔲 PCF Expander](PCF-Expander)
+**Interfaces**
+- [[EEPROM]]
+- [[PCF Expander]]
