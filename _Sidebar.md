@@ -12,7 +12,7 @@
 
 **Core Systems**
 - [[WolfEngine](https://claude.ai/chat/WolfEngine-Class)](WolfEngine-Class)
-- [[Game Objects](https://claude.ai/chat/Game-Objects)](Game-Objects)
+- [[GameObject]]
 - [[Input]]
 - [[Camera]]
 - [[Save/Load]]
