@@ -64,5 +64,6 @@ The engine handles the game loop, rendering, input polling, and display flushing
 | ⚙️ **[Engine Settings](Settings)** | Configure frame rate, background color, and UI region |
 | 📌 **[Pin Setup](Pin-Definitions)** | Set up your GPIO and SPI wiring |
 | 🛰️ **[About GameObjects](GameObject)** | Learn everything about GameObjects |
-| 🎮 **[Your First Game Object!](Your First GameObject)** | Learn how to create and move objects |
+| 🎮 **[Inputs!](Input)** | How to get inputs from the controllers? |
+| 🚗 **[Your First Game Object!](Your First GameObject)** | Learn how to create and move objects |
 | 🎨 **[How To Set Up Graphics?](https://github.com/yagizdkurt/WolfEngine/wiki/How-To-Setup-Graphics)** | Get graphics on screen |
