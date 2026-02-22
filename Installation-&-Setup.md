@@ -61,7 +61,8 @@ The engine handles the game loop, rendering, input polling, and display flushing
 
 | | |
 |---|---|
-| ⚙️ **[Engine Settings](General-Settings)** | Configure frame rate, background color, and UI region |
-| 📌 **[Pin Definitions](Pin-Definitions)** | Set up your GPIO and SPI wiring |
-| 🎮 **[Your First Game Object](Your-First-Game-Object)** | Learn how to create and move objects |
-| 🎨 **[Sprites & Layers](Sprites-and-Layers)** | Get graphics on screen |
+| ⚙️ **[Engine Settings](Settings)** | Configure frame rate, background color, and UI region |
+| 📌 **[Pin Setup](Pin-Definitions)** | Set up your GPIO and SPI wiring |
+| 🛰️ **[About GameObjects](GameObject)** | Learn everything about GameObjects |
+| 🎮 **[Your First Game Object!](Your First GameObject)** | Learn how to create and move objects |
+| 🎨 **[How To Set Up Graphics?](How To Setup Graphics)** | Get graphics on screen |
