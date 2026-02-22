@@ -1,6 +1,6 @@
 ## WolfEngine
 
-[[Home]]
+[[home]]
 
 ---
 
