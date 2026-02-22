@@ -4,7 +4,18 @@ The Sprite component makes a [[Game Objects|GameObject]] visible on screen. It h
 
 ---
 
-## Constructor
+## Creating The Sprite
+
+First create an image as an array somewhere. This doesnt need to be in anywhere, you can even declare it in seperate sprites files. Then include it if needed.
+
+constexpr uint8_t PlayerPixels[] = { // 4x4
+    0, 1, 1, 0,
+    1, 2, 2, 1,
+    1, 2, 2, 1,
+    0, 1, 1, 0,
+};
+
+Then use that image to create the sprite with constructor below.
 
 ```cpp
 Sprite(owner, pixels, size, palette, layer)
@@ -29,13 +40,6 @@ Declare a `Sprite` as a public member of your GameObject. Pass `this` as the own
 ```cpp
 #include "WolfEngine/ComponentSystem/Components/WE_Comp_Sprite.hpp"
 #include "WolfEngine/Graphics/ColorPalettes/WE_Palettes.hpp"
-
-constexpr uint8_t PlayerPixels[] = { // 4x4
-    0, 1, 1, 0,
-    1, 2, 2, 1,
-    1, 2, 2, 1,
-    0, 1, 1, 0,
-};
 
 class Player : public GameObject {
 public:
