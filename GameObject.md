@@ -32,9 +32,9 @@ public:
 
 ---
 
-## SMALL SIDENOTE
+## Constructor And Deconstructor
 
-You should never add a constructor or deconstructor to your derived class. Construction and Deconstruction is spesifically handled by the engine for registry purposes. If you add your own constructor or deconstructor you can broke these systems. So if you need a constructor use Start() and if you ever need a deconstructor create a End() function which handles quit states before calling GameObject::DestroyGameObject(this) .
+You SHOULD NEVER add a constructor or deconstructor to your derived class. Construction and Deconstruction is spesifically handled by the engine for registry purposes. If you add your own constructor or deconstructor you can broke these systems. So if you need a constructor use Start() and if you ever need a deconstructor create a End() or similar function which handles quit states before calling destroy.
 
 ```cpp
 // ✅ Correct
