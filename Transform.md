@@ -42,6 +42,4 @@ transform.height = 8;
 
 ## Notes
 
-- Width and height are used by the renderer and collision system to determine the object's bounds.
-- Position refers to the **top-left corner** of the object.
 - Transform values can be read and written freely from anywhere that has access to the GameObject.
