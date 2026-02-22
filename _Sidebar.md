@@ -1,6 +1,6 @@
 ## WolfEngine
 
-[[Home](https://claude.ai/chat/Home)](Home)
+[[Home](https://github.com/yagizdkurt/WolfEngine/wiki)](Home)
 
 ---
 
