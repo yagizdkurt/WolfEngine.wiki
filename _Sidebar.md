@@ -15,8 +15,8 @@
 - [[Game Objects](https://claude.ai/chat/Game-Objects)](Game-Objects)
 - [[Input]]
 - [[Camera](https://claude.ai/chat/Camera)](Camera)
-- [[Save/Load](https://claude.ai/chat/Save-Load)](Save-Load)
-- [[Sound](https://claude.ai/chat/Sound)](Sound)
+- [[Save/Load]]
+- [[Sound]]
 
 ---
 
