@@ -49,5 +49,5 @@
 ---
 
 **Interfaces**
-- [[EEPROM](EEPROM)]
-- [[PCF Expander](PCF)]
+- [EEPROM](EEPROM)
+- [PCF Expander](PCF)
