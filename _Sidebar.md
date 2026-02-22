@@ -35,9 +35,9 @@
 ---
 
 **UI System**
-- [[UIManager](https://claude.ai/chat/UIManager)](UIManager)
-- [[UILabel](https://claude.ai/chat/UILabel)](UILabel)
-- [[Creating Custom Elements](https://claude.ai/chat/Creating-Custom-UI-Elements)](Creating-Custom-UI-Elements)
+- [[UIManager]]
+- [[UI Label Element]]
+- [[Custom UI Elements]]
 
 ---
 
