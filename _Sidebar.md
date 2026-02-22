@@ -5,8 +5,8 @@
 ---
 
 **Getting Started**
-- [[Installation & Setup](https://claude.ai/chat/Installation-and-Setup)](Installation-and-Setup)
-- [[First-GameObject]](Your-First-Game-Object)
+- [[Installation & Setup]]
+- [[First-GameObject]]
 
 ---
 
