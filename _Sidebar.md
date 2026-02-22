@@ -11,7 +11,7 @@
 ---
 
 **Core Systems**
-- [[WolfEngine](https://claude.ai/chat/WolfEngine-Class)](WolfEngine-Class)
+- [[Engine]]
 - [[GameObject]]
 - [[Input]]
 - [[Camera]]
