@@ -59,5 +59,9 @@ The engine handles the game loop, rendering, input polling, and display flushing
 
 ## Next Steps
 
-- [[Settings]] — configure pins, screen dimensions, and layers
-- [[First GameObject]] — learn how game objects work
+| | |
+|---|---|
+| ⚙️ **[Engine Settings](General-Settings)** | Configure frame rate, background color, and UI region |
+| 📌 **[Pin Definitions](Pin-Definitions)** | Set up your GPIO and SPI wiring |
+| 🎮 **[Your First Game Object](Your-First-Game-Object)** | Learn how to create and move objects |
+| 🎨 **[Sprites & Layers](Sprites-and-Layers)** | Get graphics on screen |
