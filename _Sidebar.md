@@ -1,6 +1,6 @@
 ## WolfEngine
 
-[[Home](https://github.com/yagizdkurt/WolfEngine/wiki)](Home)
+[[Home]]
 
 ---
 
