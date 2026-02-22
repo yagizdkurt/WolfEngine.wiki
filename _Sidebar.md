@@ -49,5 +49,5 @@
 ---
 
 **Interfaces**
-- [[EEPROM](https://claude.ai/chat/EEPROM)](EEPROM)
-- [[PCF Expander](https://claude.ai/chat/PCF-Expander)](PCF-Expander)
+- [[EEPROM](EEPROM)]
+- [[PCF Expander](PCF)]
