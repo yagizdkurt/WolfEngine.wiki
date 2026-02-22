@@ -4,6 +4,24 @@ The Sprite component makes a [[Game Objects|GameObject]] visible on screen. It h
 
 ---
 
+## Constructor
+
+```cpp
+Sprite(owner, pixels, size, palette, layer)
+```
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `owner` | `GameObject*` | The owning object — always pass `this` |
+| `pixels` | `const uint8_t*` | Pixel index array in flash — must be `size * size` bytes |
+| `size` | `int` | Sprite width and height in pixels — must be square |
+| `palette` | `const uint16_t*` | 32-entry RGB565 palette array in flash |
+| `layer` | `int` | Render layer — defaults to `0` if omitted |
+
+**Valid sizes:** 4, 8, 16, 32, 64. Passing a size that does not match the actual pixel array length will result in incorrect rendering.
+
+---
+
 ## Adding a Sprite
 
 Declare a `Sprite` as a public member of your GameObject. Pass `this` as the owner so the sprite can read the object's position each frame.
@@ -29,23 +47,6 @@ The sprite registers with the renderer on construction and unregisters on destru
 
 ---
 
-## Constructor
-
-```cpp
-Sprite(owner, pixels, size, palette, layer)
-```
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `owner` | `GameObject*` | The owning object — always pass `this` |
-| `pixels` | `const uint8_t*` | Pixel index array in flash — must be `size * size` bytes |
-| `size` | `int` | Sprite width and height in pixels — must be square |
-| `palette` | `const uint16_t*` | 32-entry RGB565 palette array in flash |
-| `layer` | `int` | Render layer — defaults to `0` if omitted |
-
-**Valid sizes:** 4, 8, 16, 32, 64. Passing a size that does not match the actual pixel array length will result in incorrect rendering.
-
----
 
 ## Pixel Data Format
 
