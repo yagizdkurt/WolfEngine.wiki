@@ -1,5 +1,5 @@
 
-WolfEngine runs on ESP32 with a ST7735 TFT display, built with PlatformIO and the ESP-IDF framework.
+WolfEngine runs on ESP32 with a display, built with PlatformIO and the ESP-IDF framework. Althou you can code and use any display driver, ST7735 TFT 128x160 driver is the engine default.
 
 ---
 
@@ -31,35 +31,26 @@ src/
 
 ## Your First Project
 
-Every WolfEngine project follows the same three-step structure in `main.cpp`:
+Every WolfEngine project follows the same three-step structure:
+
+1 - Define your gameobjects, systems, UI etc.
+2 - Initialize your engine.
+3 - Register/Create your objects/systems.
+4 - Start the game.
 
 ```cpp
 #include "WolfEngine/WolfEngine.hpp"
 
-// 1. Define your game objects and UI here
-class MyGame : public GameObject {
-public:
-    void Start() override {
-        // called once when the engine starts
-    }
-
-    void Update() override {
-        // called every frame
-    }
-};
-
 extern "C" void app_main() {
-    WolfEngine& engine = WolfEngine::getInstance();
+    Engine().StartEngine(); // Engine creation
 
-    // 2. Register your objects and UI before starting
-    GameObject::Create<MyGame>();
-
-    // 3. Start the engine — this call never returns
-    engine.Run();
+    // 2. Register your objects, systems, ui etc here -----
+ 
+    Engine().StartGame(); // 3. Start the engine — this call never returns
 }
 ```
 
-The engine handles the game loop, rendering, input polling, and display flushing automatically once `Run()` is called.
+The engine handles the game loop, rendering, input polling, and display flushing automatically once `StartGame()` is called.
 
 ---
 
