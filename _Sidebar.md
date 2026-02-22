@@ -35,7 +35,7 @@
 ---
 
 **UI System**
-- [[UIManager]]
+- [[UI Manager]]
 - [[UI Label Element]]
 - [[Custom UI Elements]]
 
