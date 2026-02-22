@@ -30,6 +30,14 @@ public:
 
 ```
 
+---
+
+## SMALL SIDENOTE
+
+You should never add a constructor or deconstructor to your derived class. Construction and Deconstruction is spesifically handled by the engine for registry purposes. If you add your own constructor or deconstructor you can broke these systems. So if you need a constructor use Start() and if you ever need a deconstructor create a End() function which handles quit states before calling GameObject::DestroyGameObject(this) .
+
+---
+
 ## Creating a GameObject
 
 Always use `GameObject::Create<T>()` to instantiate objects. **Never use `new` directly** — doing so bypasses the engine registry and the object will not receive `Update()` calls, `Start()` won't be called, and its lifetime won't be managed.
