@@ -6,7 +6,7 @@
 
 **Getting Started**
 - [[Installation & Setup]]
-- [[First-GameObject]]
+- [[First GameObject]]
 
 ---
 
