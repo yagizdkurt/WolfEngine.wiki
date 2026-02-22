@@ -1,16 +1,16 @@
-# 🐺 WolfEngine
+# 🐺 **WolfEngine**
 
 [[Home]]
 
 ---
 
-**🚀 Getting Started**
+# **🚀 Getting Started**
 - [⚙️ Installation & Setup](Installation-&-Setup)
 - [🎮 First GameObject](First-GameObject)
 
 ---
 
-**🔧 Core Systems**
+# **🔧 Core Systems**
 - [🏠 Engine](Engine)
 - [🧱 GameObject](GameObject)
 - [🕹️ Input](Input)
@@ -20,13 +20,13 @@
 
 ---
 
-**🧩 Component System**
+# **🧩 Component System**
 - [📐 Transform](Transform)
 - [🖼️ Sprite](Sprite)
 
 ---
 
-**🎨 Graphics**
+# **🎨 Graphics**
 - [⚡ Renderer](Renderer)
 - [🗂️ How To Setup Graphics](How-To-Setup-Graphics)
 - [🎨 Palette](Palette)
@@ -34,14 +34,14 @@
 
 ---
 
-**🖥️ UI System**
+# **🖥️ UI System**
 - [🗂️ UI Manager](UI-Manager)
 - [🏷️ UI Label Element](UI-Label-Element)
 - [✏️ Custom UI Elements](Custom-UI-Elements)
 
 ---
 
-**⚙️ Engine Settings**
+# **⚙️ Engine Settings**
 - [🔩 Settings](Settings)
 - [📌 Pin Definitions](Pin-Definitions)
 - [🗃️ Render Layers](Render-Layers)
@@ -49,6 +49,6 @@
 
 ---
 
-**🔌 Interfaces**
+# **🔌 Interfaces**
 - [💿 EEPROM](EEPROM)
 - [🔲 PCF Expander](PCF-Expander)
