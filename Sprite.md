@@ -98,7 +98,7 @@ sprite.setPalette(PALETTE_WARM);
 sprite.setPalette(PALETTE_SUNSET);
 ```
 
-See [[Palette System]] for common palette swap patterns like damage flash, color variants, and day/night cycles.
+See [[Palette]] for common palette swap patterns like damage flash, color variants, and day/night cycles.
 
 ---
 
