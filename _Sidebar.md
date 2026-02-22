@@ -27,27 +27,27 @@
 
 **🎨 Graphics**
 - [⚡ Renderer](Renderer)
-- [🗂️ How To Setup Graphics](How To Setup Graphics)
+- [🗂️ How To Setup Graphics](How-To-Setup-Graphics)
 - [🎨 Palette](Palette)
-- [✏️ But How To Create Good Sprites!?](But How To Create Good Sprites!?)
+- [✏️ But How To Create Good Sprites!?](But-How-To-Create-Good-Sprites!?)
 
 ---
 
 **🖥️ UI System**
-- [🗂️ UI Manager](UI Manager)
-- [🏷️ UI Label Element](UI Label Element)
-- [✏️ Custom UI Elements](Custom UI Elements)
+- [🗂️ UI Manager](UI-Manager)
+- [🏷️ UI Label Element](UI-Label-Element)
+- [✏️ Custom UI Elements](Custom-UI-Elements)
 
 ---
 
 **⚙️ Engine Settings**
 - [🔩 Settings](Settings)
-- [📌 Pin Definitions](Pin Definitions)
-- [🗃️ Render Layers](Render Layers)
-- [🎛️ Input Settings](Input Settings)
+- [📌 Pin Definitions](Pin-Definitions)
+- [🗃️ Render Layers](Render-Layers)
+- [🎛️ Input Settings](Input-Settings)
 
 ---
 
 **🔌 Interfaces**
 - [💿 EEPROM](EEPROM)
-- [🔲 PCF Expander](PCF Expander)
+- [🔲 PCF Expander](PCF-Expander)
