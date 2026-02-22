@@ -22,14 +22,14 @@
 
 **Component System**
 - [[Transform]]
-- [[Sprite Component](https://claude.ai/chat/Sprite-Component)](Sprite-Component)
+- [[Sprite]]
 
 ---
 
 **Graphics**
-- [[Renderer](https://claude.ai/chat/Renderer)](Renderer)
-- [[Sprites & Layers](https://claude.ai/chat/Sprites-and-Layers)](Sprites-and-Layers)
-- [[Palette System](https://claude.ai/chat/Palette-System)](Palette-System)
+- [[Renderer]]
+- [[How To Setup Graphics]]
+- [[Palette]]
 
 ---
 
