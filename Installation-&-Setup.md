@@ -65,5 +65,5 @@ The engine handles the game loop, rendering, input polling, and display flushing
 
 ## Next Steps
 
-- [[Engine-Settings]] — configure pins, screen dimensions, and layers
-- [[First-GameObject]] — learn how game objects work
+- [[Settings]] — configure pins, screen dimensions, and layers
+- [[First GameObject]] — learn how game objects work
