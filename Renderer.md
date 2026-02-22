@@ -4,7 +4,7 @@ The Renderer is an internal WolfEngine system. It manages the framebuffer, sprit
 
 This page explains how rendering works under the hood and how to add a custom display driver.
 
-❗ If you are looking on how to add graphics to your game this file is not for this. Check [[Sprite]] ❗ 
+❗ If you are looking on how to add graphics to your game this file is not for this. Check [[How To Setup Graphics]] ❗ 
 
 ---
 
