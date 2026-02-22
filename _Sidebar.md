@@ -43,7 +43,7 @@
 **Engine Settings**
 - [[Settings]]
 - [[Pin Definitions]]
-- [[Render Layers](https://claude.ai/chat/Render-Layers)](Render-Layers)
+- [[Render Layers]]
 - [[Input Settings]]
 ---
 
