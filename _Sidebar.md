@@ -1,4 +1,4 @@
-## 🐺 WolfEngine
+🐺 WolfEngine
 [[Home]]
 
 ---
