@@ -14,7 +14,7 @@
 - [[WolfEngine](https://claude.ai/chat/WolfEngine-Class)](WolfEngine-Class)
 - [[Game Objects](https://claude.ai/chat/Game-Objects)](Game-Objects)
 - [[Input]]
-- [[Camera](https://claude.ai/chat/Camera)](Camera)
+- [[Camera]]
 - [[Save/Load]]
 - [[Sound]]
 
