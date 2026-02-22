@@ -28,6 +28,8 @@ Pass a layer when creating a sprite:
 Sprite sprite = Sprite(this, SpriteData, 4, PALETTE_WARM, LAYER_PLAYER);
 ```
 
+See [[Sprite]] for more details.
+
 ---
 
 ## Customizing Layers
