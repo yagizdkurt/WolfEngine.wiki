@@ -160,4 +160,4 @@ constexpr uint8_t MySprite[] = { // 4x4
 };
 ```
 
-The sprite size passed to the `Sprite` constructor is the width (and height — sprites are always square). See [[Sprite Component]] for the full sprite API.
+The sprite size passed to the `Sprite` constructor is the width (and height — sprites are always square). See [[Sprite]] for the full sprite API.
