@@ -15,65 +15,18 @@ A lightweight 2D game engine built for ESP32 with ST7735 TFT displays. Written i
 
 ---
 
-## Hardware
+## Quick Tour
 
-| Component | Details |
-|-----------|---------|
-| MCU | ESP32 |
-| Display | ST7735 TFT 128x160 |
-| Interface | SPI |
-| Color depth | RGB565 (16-bit) |
-
----
-
-## Quick Start
-
-**1. Define your GameObject:**
-```cpp
-#include "WolfEngine/WolfEngine.hpp"
-#include "WolfEngine/Graphics/ColorPalettes/WE_Palettes.hpp"
-
-constexpr uint8_t PlayerSprite[] = {
-    0, 1, 1, 0,
-    1, 2, 2, 1,
-    1, 2, 2, 1,
-    0, 1, 1, 0,
-};
-
-class Player : public GameObject {
-public:
-    Sprite playerSprite = Sprite(this, PlayerSprite, 4, PALETTE_WARM, LAYER_PLAYER);
-
-    void Start() override {
-        MainCamera().setTarget(this);
-    }
-
-    void Update() override {
-        if (Input().getButtonDown(Button::A))
-            transform.position.x += 1;
-    }
-};
-```
-
-**2. Set up UI (optional):**
-```cpp
-static const UITransform  hpTransform = { 4, 4, true };   // anchor=true → UI region
-static UILabelState       hpState     = { "HP: 100", GS_White, PALETTE_GRAYSCALE };
-static UILabel            hpLabel(&hpTransform, &hpState);
-static BaseUIElement*     uiElements[] = { &hpLabel };
-```
-
-**3. Run the engine:**
-```cpp
-void app_main() {
-    WolfEngine& engine = WolfEngine::getInstance();
-    engine.ui.setElements(uiElements, 1);
-
-    Player* player = GameObject::Create<Player>();
-
-    engine.Run();
-}
-```
+| | |
+|---|---|
+| ❓ **[How To Install](Installation-&-Setup)** | Only check if you never coded before... Which is unlikely... |
+| ⚙️ **[Fast Tutorial](First-GameObject)** | For people who just want to rush B |
+| ⏩ **[Engine Settings](Settings)** | Configure frame rate, background color, and UI region |
+| 📌 **[Pin Setup](Pin-Definitions)** | Set up your GPIO and SPI wiring |
+| 🛰️ **[About GameObjects](GameObject)** | Learn everything about GameObjects |
+| 🎮 **[Inputs!](Input)** | How to get inputs from the controllers? |
+| 🚗 **[Your First Game Object!](First-GameObject)** | Learn how to create and move objects |
+| 🎨 **[How To Set Up Graphics?](How-To-Setup-Graphics)** | Get graphics on screen |
 
 ---
 
@@ -84,38 +37,12 @@ void app_main() {
 │                │
 │   Game Region  │  128 x 128 px
 │                │
-├────────────────┤  ← y = 128 (RENDER_UI_START_ROW)
+├────────────────┤  ← y = 128 (RENDER_UI_START_ROW)  <----- Setup by user
 │   UI Region    │  128 x 32 px
 └────────────────┘  ← y = 160
 ```
 
 UI elements declared with `anchor = true` use Y coordinates relative to the UI region start. For example `y = 4` with anchor draws at screen pixel `132`.
-
----
-
-## Palette System
-
-Sprites and UI elements use indexed color — each pixel stores a palette index (0–31) rather than a raw color value. Index `0` is always transparent.
-
-```cpp
-// Sprite pixel data uses palette indices
-constexpr uint8_t MySprite[] = {
-    0,  0,  0,  0,
-    0,  8,  8,  0,   // 8 = WM_PureRed from PALETTE_WARM
-    0,  8,  8,  0,
-    0,  0,  0,  0,
-};
-```
-
-**Built-in palettes:**
-
-| Palette | Enum Prefix | Description |
-|---------|-------------|-------------|
-| `PALETTE_GRAYSCALE` | `GS_` | 31 shades from black to white |
-| `PALETTE_WARM` | `WM_` | Reds, oranges, yellows, earth tones |
-| `PALETTE_COOL` | `CL_` | Blues, greens, teals |
-| `PALETTE_GAMEBOY` | `GB_` | DMG Game Boy green shades |
-| `PALETTE_SUNSET` | `SS_` | Purples, magentas, warm pinks |
 
 ---
 
