@@ -123,16 +123,3 @@ constexpr uint8_t MySprite[] = {
 
 MIT License — free to use, modify, and distribute including commercially.  
 Credit is required — keep the copyright notice in your source or documentation.
-
----
-
-## Wiki Pages
-
-- [[Getting Started](https://claude.ai/chat/Getting-Started)](Getting-Started)
-- [[Renderer](https://claude.ai/chat/Renderer)](Renderer)
-- [[Sprite System](https://claude.ai/chat/Sprite-System)](Sprite-System)
-- [[Palette System](https://claude.ai/chat/Palette-System)](Palette-System)
-- [[UI System](https://claude.ai/chat/UI-System)](UI-System)
-- [[Camera](https://claude.ai/chat/Camera)](Camera)
-- [[Input](https://claude.ai/chat/Input)](Input)
-- [[Pin Definitions](https://claude.ai/chat/Pin-Definitions)](Pin-Definitions)
