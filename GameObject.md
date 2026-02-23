@@ -100,33 +100,21 @@ void Update() override {
 ```
 ---
 
-## Adding a Sprite
+## Adding Components
 
-Declare a `Sprite` as a member of your GameObject. It automatically registers itself with the renderer:
+Components define what a GameObject does and how it looks. They are declared as public members and wire themselves up automatically — no registration calls needed from your side.
+
+Example:
 
 ```cpp
-#include "WolfEngine/WolfEngine.hpp"
-#include "WolfEngine/Graphics/ColorPalettes/WE_Palettes.hpp"
-
-constexpr uint8_t PlayerSprite[] = {
-    0, 1, 1, 0,
-    1, 2, 2, 1,
-    1, 2, 2, 1,
-    0, 1, 1, 0,
-};
-
 class Player : public GameObject {
 public:
-    Sprite sprite = Sprite(this, PlayerSprite, 4, PALETTE_WARM, LAYER_PLAYER);
-
-    void Update() override {
-        if (Input().getButtonDown(Button::A))
-            transform.position.x += 1;
-    }
+    SpriteRenderer spriteRenderer = SpriteRenderer(this, &SPRITE_PLAYER, PALETTE_WARM, LAYER_PLAYER);
+    Animator       animator       = Animator(&spriteRenderer, WALK_FRAMES, 4);
 };
 ```
 
-See [[Sprite Component]] for full sprite documentation.
+You can check built in components in the wiki.
 
 ---
 
@@ -161,32 +149,3 @@ void Update() override {
 }
 ```
 
----
-
-## Full Example
-
-```cpp
-constexpr uint8_t BulletSprite[] = {
-    0, 1, 0,
-    0, 1, 0,
-    0, 1, 0,
-};
-
-class Bullet : public GameObject {
-public:
-    Sprite sprite = Sprite(this, BulletSprite, 3, PALETTE_WARM, LAYER_PLAYER);
-
-    void Start() override {
-        transform.width  = 3;
-        transform.height = 3;
-    }
-
-    void Update() override {
-        transform.position.y -= 2;  // move up
-
-        // Destroy when off screen
-        if (transform.position.y < 0)
-            destroyGameObject();
-    }
-};
-```
