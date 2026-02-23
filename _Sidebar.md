@@ -22,7 +22,7 @@
 
 # **🧩 Component System**
 - [📐 Transform](Transform)
-- [🖼️ Sprite](Sprite)
+- [🖼️ Sprite](Sprite Renderer)
 
 ---
 
