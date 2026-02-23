@@ -35,6 +35,7 @@ Engine().StartGame();
 That's it — the engine handles the rest.
 
 > **Tip:** Refer to [[GameObject]] to better understand how Game Objects works.
+
 > **Tip:** Refer to [[Engine]] to better understand Engine initalization.
 
 ---
