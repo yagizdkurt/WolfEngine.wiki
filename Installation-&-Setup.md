@@ -42,6 +42,7 @@ Every WolfEngine project follows the same three-step structure:
 4 - Start the game.
 
 ```cpp
+
 #include "WolfEngine/WolfEngine.hpp"
 
 extern "C" void app_main() {
@@ -51,6 +52,7 @@ extern "C" void app_main() {
  
     Engine().StartGame(); // 3. Start the engine — this call never returns
 }
+
 ```
 
 The engine handles the game loop, rendering, input polling, and display flushing automatically once `StartGame()` is called.
