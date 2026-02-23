@@ -24,6 +24,19 @@ public:
 };
 ```
 
+Then create it in `app_main()` before `StartGame()`:
+
+```cpp
+Engine().StartEngine();
+GameObject::Create<MyObject>();
+Engine().StartGame();
+```
+
+That's it — the engine handles the rest.
+
+> **Tip:** Refer to [[GameObject]] to better understand how Game Objects works.
+> **Tip:** Refer to [[Engine]] to better understand Engine initalization.
+
 ---
 
 ## Adding Movement
@@ -48,27 +61,28 @@ void Update() override {
 }
 ```
 
-> **Tips:** Refer [[Input]] to better understand how input handling works.
+> **Tip:** Refer to [[Input]] to better understand how input handling works.
 
 ---
 
 ## Adding a Sprite
 
-Define pixel data and attach a `Sprite` component:
+First define pixel data and create a `Sprite` asset in flash, then attach a `SpriteRenderer` component:
 
 ```cpp
 #include "WolfEngine/WolfEngine.hpp"
 
-constexpr uint8_t MySprite[] = { // 4x4
+constexpr uint8_t myPixels[4 * 4] = {
     0, 1, 1, 0,
     1, 2, 2, 1,
     1, 2, 2, 1,
     0, 1, 1, 0,
 };
+constexpr Sprite MY_SPRITE = Sprite::Create(myPixels);
 
 class MyObject : public GameObject {
 public:
-    Sprite sprite = Sprite(this, MySprite, 4, PALETTE_WARM, LAYER_PLAYER);
+    SpriteRenderer spriteRenderer = SpriteRenderer(this, &MY_SPRITE, PALETTE_WARM, LAYER_PLAYER);
 
     void Start() override {
         transform.position = { 64, 64 };
@@ -83,7 +97,7 @@ public:
 
 The sprite draws at `transform.position` every frame automatically.
 
-> **Tips:** Refer [[Sprite]] to better understand how does sprites work.
+> **Tip:** Refer to [[Sprite Component]] to better understand how sprites work.
 
 ---
 
@@ -98,28 +112,7 @@ void Start() override {
 }
 ```
 
-> **Tips:** Refer [[Camera]] to better understand how camera works.
-
----
-
-## Destroying an Object
-
-From inside the object:
-
-```cpp
-void Update() override {
-    if (transform.position.y < 0)
-        destroyGameObject();
-}
-```
-
-From outside:
-
-```cpp
-GameObject::DestroyGameObject(myObject);
-```
-
-> ❌ Never use `delete` directly — always use the destroy functions.
+> **Tip:** Refer to [[Camera]] to better understand how the camera works.
 
 ---
 
@@ -128,7 +121,7 @@ GameObject::DestroyGameObject(myObject);
 ```cpp
 #include "WolfEngine/WolfEngine.hpp"
 
-constexpr uint8_t PlayerSprite[] = { // 8x8
+constexpr uint8_t playerPixels[8 * 8] = {
     0, 0, 1, 1, 1, 1, 0, 0,
     0, 1, 2, 2, 2, 2, 1, 0,
     0, 1, 2, 3, 3, 2, 1, 0,
@@ -138,10 +131,11 @@ constexpr uint8_t PlayerSprite[] = { // 8x8
     0, 1, 2, 2, 2, 2, 1, 0,
     0, 0, 1, 1, 1, 1, 0, 0,
 };
+constexpr Sprite SPRITE_PLAYER = Sprite::Create(playerPixels);
 
 class Player : public GameObject {
 public:
-    Sprite sprite = Sprite(this, PlayerSprite, 8, PALETTE_GRAYSCALE, LAYER_PLAYER);
+    SpriteRenderer spriteRenderer = SpriteRenderer(this, &SPRITE_PLAYER, PALETTE_GRAYSCALE, LAYER_PLAYER);
 
     void Start() override {
         transform.position = { 64, 64 };
@@ -165,8 +159,8 @@ extern "C" void app_main() {
 
 ## What's Next
 
-- [[Sprite]] — pixel data, palettes, rotation, multiple sprites
+- [[Sprite Component]] — pixel data, palettes, rotation, animation
 - [[GameObject]] — full lifecycle and destroy reference
 - [[Camera]] — zoom, smooth follow, coordinate conversion
 - [[Input]] — all button and joystick methods
-- [[UI Manager]] — Fix that white noise below your screen
+- [[UI Manager]] — fix that white noise below your screen
