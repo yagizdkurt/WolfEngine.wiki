@@ -98,7 +98,7 @@ public:
 
 The sprite draws at `transform.position` every frame automatically.
 
-> **Tip:** Refer to [[Sprite Component]] to better understand how sprites work.
+> **Tip:** Refer to [[Sprite Renderer]] to better understand how sprites work.
 
 ---
 
@@ -160,7 +160,7 @@ extern "C" void app_main() {
 
 ## What's Next
 
-- [[Sprite Component]] — pixel data, palettes, rotation, animation
+- [[Sprite Renderer]] — pixel data, palettes, rotation, animation
 - [[GameObject]] — full lifecycle and destroy reference
 - [[Camera]] — zoom, smooth follow, coordinate conversion
 - [[Input]] — all button and joystick methods
