@@ -19,7 +19,7 @@ The framebuffer is filled with `DEFAULT_BACKGROUND_PIXEL`. This erases everythin
 All sprite layers from `LAYER_BACKGROUND` through `LAYER_FX` are iterated in order. Each sprite's world position is converted to screen coordinates via the camera, clipped to the game region, and written pixel-by-pixel into the framebuffer. Transparent pixels (palette index 0) are skipped. Sprites outside the visible screen area are culled before drawing.
 
 **3. Draw UI Region**
-The UI region is only redrawn when something has changed — this is the dirty flag system. If no UI element has been modified since the last frame this step is skipped entirely. See [[UIManager]] for details.
+The UI region is only redrawn when something has changed — this is the dirty flag system. If no UI element has been modified since the last frame this step is skipped entirely. See [[UI Manager]] for details.
 
 **4. Flush to Display**
 The framebuffer is sent to the display over SPI. If the UI was redrawn, the full screen is flushed in one transfer. If only the game region changed, only the top portion of the screen is sent — saving SPI bandwidth and keeping frame times lower.
