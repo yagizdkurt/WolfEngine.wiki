@@ -19,7 +19,7 @@ A lightweight 2D game engine built for ESP32 with ST7735 TFT displays. Written i
 
 | | |
 |---|---|
-| ❓ **[How To Install](Installation-&-Setup)** | Only check if you never coded before... Which is unlikely... |
+| ❓  **[How To Install](Installation-&-Setup)** | Only check if you never coded before... Which is unlikely... |
 | ⚙️ **[Fast Tutorial](First-GameObject)** | For people who just want to rush B |
 | ⏩ **[Engine Settings](Settings)** | Configure frame rate, background color, and UI region |
 | 📌 **[Pin Setup](Pin-Definitions)** | Set up your GPIO and SPI wiring |
@@ -27,6 +27,7 @@ A lightweight 2D game engine built for ESP32 with ST7735 TFT displays. Written i
 | 🎮 **[Inputs!](Input)** | How to get inputs from the controllers? |
 | 🚗 **[Your First Game Object!](First-GameObject)** | Learn how to create and move objects |
 | 🎨 **[How To Set Up Graphics?](How-To-Setup-Graphics)** | Get graphics on screen |
+| 🔉  **[How to pew pew?](Audio)** | Make the buzzer go brr |
 
 ---
 
