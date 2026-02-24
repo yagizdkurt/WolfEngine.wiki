@@ -16,7 +16,7 @@
 - [🕹️ Input](Input)
 - [📷 Camera](Camera)
 - [💾 Save/Load](Save/Load)
-- [🔊 Sound](Sound)
+- [🔊 Audio](Audio)
 
 ---
 
