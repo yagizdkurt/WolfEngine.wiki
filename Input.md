@@ -32,6 +32,8 @@ WolfEngine supports 7 buttons:
 
 Each button can be wired to a direct GPIO pin, a PCF8574 expander pin, or left unassigned — all configured in [[Input Settings]](Input-Settings).
 
+> **Note:** Button labels does not mean anything in the engine. Its just a convention. Your controller may have ABXY or square circle etc like ps controller. This is only for engine conventions.
+
 ---
 
 ## Button Queries
