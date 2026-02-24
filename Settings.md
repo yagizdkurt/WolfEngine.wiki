@@ -115,4 +115,4 @@ On the default 128x160 display with `RENDER_UI_START_ROW = 128`, the game region
 
 Increasing this value gives more screen space to the game and less to the UI. Setting it equal to screen height disables the UI region entirely.
 
-UI elements declared with `anchor = true` use Y coordinates relative to this row. See [[UI Label]] for details.
+UI elements declared with `anchor = true` use Y coordinates relative to this row. See [[UI Label Element]] for details.
