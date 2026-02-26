@@ -30,7 +30,7 @@ WolfEngine supports 7 buttons:
 | F | `Button::F` |
 | K | `Button::K` |
 
-Each button can be wired to a direct GPIO pin, a PCF8574 expander pin, or left unassigned — all configured in [[Input Settings]](Input-Settings).
+Each button can be wired to a direct GPIO pin, a PCF8574 expander pin, or left unassigned — all configured in [Input Settings](Input-Settings).
 
 > **Note:** Button labels does not mean anything in the engine. Its just a convention. Your controller may have ABXY or square circle etc like ps controller. This is only for engine conventions.
 
@@ -82,16 +82,16 @@ float y = Input().getAxis(JoyAxis::Y);
 | `0.0` | Center or inside dead zone |
 | `+1.0` | Full positive (right / up) |
 
-Dead zone size and axis calibration are configured in [[Input Settings]](Input-Settings).
+Dead zone size and axis calibration are configured in [Input Settings](Input-Settings).
 
 ---
 
 ## Debouncing
 
-All buttons are automatically debounced in software. A button state change is only committed after the signal has remained stable for the duration defined by `INPUT_DEBOUNCE_MS` in [[Input Settings]](Input-Settings). This prevents noise and contact bounce from registering false presses.
+All buttons are automatically debounced in software. A button state change is only committed after the signal has remained stable for the duration defined by `INPUT_DEBOUNCE_MS` in [Input Settings](Input-Settings). This prevents noise and contact bounce from registering false presses.
 
 ---
 
 ## Configuration
 
-All input routing and calibration is done in `WE_InputSettings.hpp`. See [[Input Settings]](Input-Settings) for the full reference.
+All input routing and calibration is done in `WE_InputSettings.hpp`. See [Input Settings](Input-Settings) for the full reference.
