@@ -8,14 +8,13 @@
 
 Create a `constexpr uint8_t` array in flash. This can live anywhere — inline in your class, in a dedicated sprites header, wherever makes sense for your project.
 
-**Valid sizes:** 4×4, 8×8, 16×16, 32×32, 64×64. Passing a non-square or unsupported size is a compile error.
+**Valid sizes:** NxN odd numbers up to 65. Passing a non-square or unsupported size is a compile error.
 
 ```cpp
-constexpr uint8_t playerPixels[4 * 4] = {
-    0, 1, 1, 0,
-    1, 2, 2, 1,
-    1, 2, 2, 1,
-    0, 1, 1, 0,
+constexpr uint8_t playerPixels[3 * 3] = {
+    0, 1, 0,
+    1, 2, 1,
+    0, 1, 0
 };
 ```
 
@@ -68,23 +67,23 @@ Pixel arrays are row-major, left to right, top to bottom. Each byte is a palette
 
 ```cpp
 // 0 = transparent, 1 = outline, 2 = fill, 3 = highlight
-constexpr uint8_t coinPixels[8 * 8] = {
-    // 0 0 1 1 1 1 0 0
-       0,0,1,1,1,1,0,0,
-    // 0 1 2 3 3 2 1 0
-       0,1,2,3,3,2,1,0,
-    // 0 1 3 2 2 3 1 0
-       0,1,3,2,2,3,1,0,
-    // 0 1 2 3 3 2 1 0
-       0,1,2,3,3,2,1,0,
-    // 0 1 3 2 2 3 1 0
-       0,1,3,2,2,3,1,0,
-    // 0 1 2 3 3 2 1 0
-       0,1,2,3,3,2,1,0,
-    // 0 1 2 2 2 2 1 0
-       0,1,2,2,2,2,1,0,
-    // 0 0 1 1 1 1 0 0
-       0,0,1,1,1,1,0,0,
+constexpr uint8_t coinPixels[9 * 9] = {
+    // 0 0 1 1 1 1 0 0 0
+       0,0,1,1,1,1,0,0,0,
+    // 0 1 2 3 3 2 1 0 0
+       0,1,2,3,3,2,1,0,0,
+    // 0 1 3 2 2 3 1 0 0
+       0,1,3,2,2,3,1,0,0,
+    // 0 1 2 3 3 2 1 0 0
+       0,1,2,3,3,2,1,0,0,
+    // 0 1 3 2 2 3 1 0 0
+       0,1,3,2,2,3,1,0,0,
+    // 0 1 2 3 3 2 1 0 0
+       0,1,2,3,3,2,1,0,0,
+    // 0 1 2 2 2 2 1 0 0
+       0,1,2,2,2,2,1,0,0,
+    // 0 0 1 1 1 1 0 0 0
+       0,0,1,1,1,1,0,0,0,
 };
 constexpr Sprite SPRITE_COIN = Sprite::Create(coinPixels);
 ```
