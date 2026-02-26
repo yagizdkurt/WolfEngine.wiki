@@ -4,29 +4,58 @@ All input configuration lives in `WolfEngine/Settings/WE_InputSettings.hpp`. Edi
 
 ---
 
-## Direct GPIO Buttons
+## The INPUT Struct
 
-Assign ESP32 GPIO numbers to each button. Set to `-1` if a button is unused or routed through the PCF8574 expander instead.
+All button pins, joystick calibration, and timing live here. Edit the values in the `INPUT` instance at the bottom of the settings file:
 
 ```cpp
-#define INPUT_PIN_BUTTON_A    27
-#define INPUT_PIN_BUTTON_B    -1
-#define INPUT_PIN_BUTTON_C    -1
-#define INPUT_PIN_BUTTON_D    -1
-#define INPUT_PIN_BUTTON_E    -1
-#define INPUT_PIN_BUTTON_F    -1
-#define INPUT_PIN_BUTTON_K    -1
+constexpr InputSettings INPUT = {
+    .gpioPins        = {  27,  -1,  -1,  -1,  -1,  -1,  -1 },  // A   B    C    D    E    F    K
+    .expanderPins    = {  -1,  -1,  -1,  -1,  -1,  -1,  -1 },  // A   B    C    D    E    F    K
+
+    .joyXMin         = 0,
+    .joyXMax         = 4095,
+    .joyXCenter      = 2048,
+
+    .joyYMin         = 0,
+    .joyYMax         = 4095,
+    .joyYCenter      = 2048,
+
+    .joyDeadzone     = 0.1f,
+    .activeLow       = true,
+    .debounceMs      = 20,
+    .pollIntervalMs  = 10,
+};
 ```
 
-WolfEngine has no predefined roles for buttons — `A` through `F` and `K` are just labels. Their meaning in your game is entirely up to you.
+---
 
-**Recommended GPIO pins for buttons:** 4, 5, 13, 14, 18, 19, 21, 22, 23, 25, 26, 27 — these are input/output capable with no major caveats.
+## Direct GPIO Buttons
+
+Assign ESP32 GPIO numbers in `gpioPins` in order `{ A, B, C, D, E, F, K }`. Set to `-1` if a button is unused or routed through the PCF8574 expander instead.
+
+```cpp
+.gpioPins = { 27, -1, -1, -1, -1, -1, -1 },  // A   B   C   D   E   F   K
+```
+
+> **Info:** WolfEngine has no predefined roles for buttons — `A` through `F` and `K` are just labels. Their meaning in your game is entirely up to you.
+
+> **Recommended GPIO pins for buttons:** 4, 5, 13, 14, 18, 19, 21, 22, 23, 25, 26, 27 — these are input/output capable with no major caveats.
 
 ---
 
 ## Analog Joystick
 
 Joystick axes must be connected directly to ESP32 ADC-capable pins. The PCF8574 expander is digital only and cannot read analog signals.
+
+### Channel Assignment
+
+The ADC channel `#define`s must stay as preprocessor macros since they are passed directly to ESP-IDF ADC functions:
+
+```cpp
+#define INPUT_JOY_X_ADC_CH  ADC1_CHANNEL_0
+#define INPUT_JOY_Y_ADC_CH  ADC1_CHANNEL_1
+```
 
 **GPIO to ADC1 channel mapping:**
 
@@ -43,34 +72,39 @@ Joystick axes must be connected directly to ESP32 ADC-capable pins. The PCF8574 
 
 > **Note:** Avoid ADC2 pins (0, 2, 4, 12–15, 25–27) — ADC2 is unavailable while Wi-Fi is active.
 
+### Calibration
+
+Set min, max, and center to match your physical joystick. Read raw ADC values with the stick at each extreme and at rest, then paste them here:
+
 ```cpp
-#define INPUT_JOY_X_ADC_CH    ADC1_CHANNEL_0
-#define INPUT_JOY_Y_ADC_CH    ADC1_CHANNEL_1
+.joyXMin    = 0,
+.joyXMax    = 4095,
+.joyXCenter = 2048,
+
+.joyYMin    = 0,
+.joyYMax    = 4095,
+.joyYCenter = 2048,
 ```
 
-**Calibration** — set min, max, and center to match your physical joystick. Read raw ADC values with the stick at each extreme and at rest, then paste them here:
+### Dead Zone
+
+Inputs within this normalized fraction of center are returned as `0.0`. Increase if the stick drifts when untouched:
 
 ```cpp
-#define INPUT_JOY_X_MIN       0
-#define INPUT_JOY_X_MAX    4095
-#define INPUT_JOY_Y_MIN       0
-#define INPUT_JOY_Y_MAX    4095
-
-#define INPUT_JOY_X_CENTER 2048
-#define INPUT_JOY_Y_CENTER 2048
-```
-
-**Dead zone** — inputs within this normalized fraction of center are returned as `0.0`. Increase if the stick drifts when untouched:
-
-```cpp
-#define INPUT_JOY_DEADZONE    0.1f
+.joyDeadzone = 0.1f,
 ```
 
 ---
 
 ## PCF8574 I/O Expander
 
-Set `INPUT_PCF8574_ADDR` to the chip's 7-bit I2C address to enable expander support. The address is determined by the A0/A1/A2 pins on the chip:
+The expander address `#define` must stay as a preprocessor macro since it drives conditional compilation of the expander driver:
+
+```cpp
+#define INPUT_PCF8574_ADDR  0x20  // set to -1 to disable
+```
+
+The address is determined by the A0/A1/A2 pins on the chip:
 
 | A2 | A1 | A0 | Address |
 |----|----|----|---------|
@@ -83,22 +117,10 @@ Set `INPUT_PCF8574_ADDR` to the chip's 7-bit I2C address to enable expander supp
 | 1 | 1 | 0 | `0x26` |
 | 1 | 1 | 1 | `0x27` |
 
-Set to `-1` to disable expander support entirely:
-
-```cpp
-#define INPUT_PCF8574_ADDR    0x20
-```
-
 **Expander pin assignments** — map each button to the PCF8574 pin it is wired to (P0–P7). Set to `-1` if not connected through the expander:
 
 ```cpp
-#define INPUT_PCF8574_PIN_BUTTON_A   -1
-#define INPUT_PCF8574_PIN_BUTTON_B   -1
-#define INPUT_PCF8574_PIN_BUTTON_C   -1
-#define INPUT_PCF8574_PIN_BUTTON_D   -1
-#define INPUT_PCF8574_PIN_BUTTON_E   -1
-#define INPUT_PCF8574_PIN_BUTTON_F   -1
-#define INPUT_PCF8574_PIN_BUTTON_K   -1
+.expanderPins = { -1, -1, -1, -1, -1, -1, -1 },  // A   B   C   D   E   F   K
 ```
 
 > **Note:** If a button has both a GPIO pin and an expander pin assigned, GPIO takes priority.
@@ -107,21 +129,21 @@ Set to `-1` to disable expander support entirely:
 
 ## Electrical Settings
 
-**Active Low (most common)** — button connects pin to GND when pressed. ESP32 internal pull-up is used for GPIO pins. PCF8574 pins are driven HIGH to enable quasi-bidirectional input mode.
-
-**Active High** — button connects pin to VCC when pressed. Requires an external pull-down resistor on each pin.
-
 ```cpp
-#define INPUT_BUTTON_ACTIVE_LOW   1   // 1 = active low, 0 = active high
+.activeLow = true,
 ```
+
+`true` — button connects pin to GND when pressed (most common). ESP32 internal pull-up is used for GPIO pins. PCF8574 pins are driven HIGH to enable quasi-bidirectional input mode.
+
+`false` — button connects pin to VCC when pressed. Requires an external pull-down resistor on each pin.
 
 ---
 
 ## Polling & Debounce
 
 ```cpp
-#define INPUT_POLL_INTERVAL_MS    10   // Poll frequency in ms (10ms = 100Hz)
-#define INPUT_DEBOUNCE_MS         20   // Debounce window in ms
+.pollIntervalMs = 10,   // Poll frequency in ms (10ms = 100Hz)
+.debounceMs     = 20,   // Debounce window in ms
 ```
 
-Increase `INPUT_DEBOUNCE_MS` if phantom presses appear. Decrease it if fast inputs feel missed. Typical range is 10–50 ms.
+Increase `debounceMs` if phantom presses appear. Decrease it if fast inputs feel missed. Typical range is 10–50 ms.
