@@ -45,19 +45,19 @@ PL_GS_
 
 ## Step 2 — Define Pixel Data
 
-Create a `constexpr uint8_t` array. Each value is a palette index (0–31). Index 0 is always transparent. Sprites must be square — valid sizes are 4, 8, 16, 32, 64.
+Create a `constexpr uint8_t` array. Each value is a palette index (0–31). Index 0 is always transparent. Sprites must be square — valid sizes are NxN where N is odd.
 
 ```cpp
 // 0 = transparent, 1 = dark, 2 = mid, 3 = light
-constexpr uint8_t PlayerPixels[] = { // 8x8
-    0, 0, 1, 1, 1, 1, 0, 0,
-    0, 1, 2, 2, 2, 2, 1, 0,
-    0, 1, 2, 3, 3, 2, 1, 0,
-    1, 2, 3, 2, 2, 3, 2, 1,
-    1, 2, 3, 2, 2, 3, 2, 1,
-    0, 1, 2, 3, 3, 2, 1, 0,
-    0, 1, 2, 2, 2, 2, 1, 0,
-    0, 0, 1, 1, 1, 1, 0, 0,
+constexpr uint8_t PlayerPixels[] = { // 7x7
+    0, 0, 1, 1, 1, 1, 0, 
+    0, 1, 2, 2, 2, 2, 1, 
+    0, 1, 2, 3, 3, 2, 1, 
+    1, 2, 3, 2, 2, 3, 2, 
+    1, 2, 3, 2, 2, 3, 2, 
+    0, 1, 2, 3, 3, 2, 1, 
+    0, 1, 2, 2, 2, 2, 1, 
+    0, 0, 1, 1, 1, 1, 0, 
 };
 ```
 
@@ -143,18 +143,16 @@ sprite.setRotation(Rotation::R270);  // face left
 ## Full Example — Animated Coin
 
 ```cpp
-constexpr uint8_t CoinA[] = { // 4x4 frame A
-    0, 1, 1, 0,
-    1, 2, 2, 1,
-    1, 2, 2, 1,
-    0, 1, 1, 0,
+constexpr uint8_t CoinA[] = { // 3x3 frame A
+    0, 1, 0,
+    1, 2, 1, 
+    0, 1, 0,
 };
 
-constexpr uint8_t CoinB[] = { // 4x4 frame B (narrower)
-    0, 1, 1, 0,
-    0, 1, 1, 0,
-    0, 1, 1, 0,
-    0, 1, 1, 0,
+constexpr uint8_t CoinB[] = { // 3x3 frame B
+    0, 1, 0,
+    0, 1, 0,
+    0, 1, 0,
 };
 
 class Coin : public GameObject {
