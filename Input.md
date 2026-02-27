@@ -1,3 +1,9 @@
+# NEEDS UPDATE, PLEASE WAIT FOR WIKI UPDATE OR CHECK WE_Controller.hpp
+
+
+
+
+
 WolfEngine's input system handles button polling and analog joystick reading with built-in software debouncing. It supports buttons wired directly to GPIO pins, buttons routed through a PCF8574 I2C expander, and an analog joystick via ADC — all configured from a single settings file.
 
 ---
