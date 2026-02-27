@@ -1,6 +1,6 @@
 # Pin Definitions
 
-All GPIO pin assignments live in `WolfEngine/Settings/WE_PINDEFS.hpp`. Edit this file to match your physical wiring before building.
+Some GPIO pin assignments live in `WolfEngine/Settings/WE_PINDEFS.hpp`. Edit this file to match your physical wiring before building.
 
 ---
 
