@@ -28,7 +28,7 @@ Pass a layer when creating a sprite:
 SpriteRenderer sr = SpriteRenderer(this, &playerSprite, PALETTE_WARM, LAYER_PLAYER);
 ```
 
-See [[SpriteRenderer]] for more details.
+See [[Sprite Renderer]] for more details.
 
 ---
 
