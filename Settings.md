@@ -8,9 +8,8 @@ WolfEngine uses a set of settings files to configure the engine before compilati
 
 | File | Purpose |
 |------|---------|
-| `WE_Settings.hpp` | Engine-wide settings — frame rate, display target, renderer |
+| `WE_Settings.hpp` | Engine-wide settings — Input, frame rate, display target, renderer |
 | `WE_PINDEFS.hpp` | SPI and display GPIO pin assignments — see [[Pin Definitions]] |
-| `WE_InputSettings.hpp` | Button wiring, joystick calibration, debounce — see [[Input Settings]] |
 | `WE_RenderLayers.hpp` | Layer order for sprite rendering — see [[Render Layers]] |
 
 > These files live in `WolfEngine/Settings/`. Edit them to match your hardware and project needs before building.
@@ -73,11 +72,18 @@ Selects which display driver the renderer compiles against. Only one should be d
 
 ---
 
-## Background Color
+## Render Settings
 
 ```cpp
-#define DEFAULT_BACKGROUND_PIXEL 0x0000
+constexpr RenderSettings RENDER_SETTINGS = {
+
+    .defaultBackgroundPixel = 0x0000,
+
+    .gameRegion = { 0, 0, 128, 108 }
+};
 ```
+
+### defaultBackgroundPixel:
 
 The color the renderer clears the framebuffer to at the start of every frame. Visible anywhere no sprite covers the screen. Uses RGB565 format — the same format as all palette colors in WolfEngine.
 
@@ -91,28 +97,7 @@ Common values:
 | Green | `0x07E0` |
 | Blue | `0x001F` |
 
----
+### gameRegion
 
-## UI Start Row
-
-```cpp
-#define RENDER_UI_START_ROW 128
-```
-
-The screen row where the UI region begins. The screen is divided into two regions:
-
-```
-Row 0                     ┐
-  ...                     │  Game region — redrawn every frame
-Row RENDER_UI_START_ROW-1 ┘
-
-Row RENDER_UI_START_ROW   ┐
-  ...                     │  UI region — only redrawn when UI changes
-Row screenHeight-1        ┘
-```
-
-On the default 128x160 display with `RENDER_UI_START_ROW = 128`, the game region is 128x128 pixels and the UI region is 128x32 pixels.
-
-Increasing this value gives more screen space to the game and less to the UI. Setting it equal to screen height disables the UI region entirely.
-
-UI elements declared with `anchor = true` use Y coordinates relative to this row. See [[UI Label Element]] for details.
+Rectangular area of the screen used for game rendering. { x1, y1, x2, y2 }
+Outside this region will not be rendered per frame but will be rendered when UI gets dirty.
