@@ -25,10 +25,10 @@ enum RenderLayer {
 Pass a layer when creating a sprite:
 
 ```cpp
-Sprite sprite = Sprite(this, SpriteData, 4, PALETTE_WARM, LAYER_PLAYER);
+SpriteRenderer sr = SpriteRenderer(this, &playerSprite, PALETTE_WARM, LAYER_PLAYER);
 ```
 
-See [[Sprite]] for more details.
+See [[SpriteRenderer]] for more details.
 
 ---
 
