@@ -15,20 +15,6 @@ WolfEngine runs on ESP32 with a display, built with PlatformIO and the ESP-IDF f
 
 ---
 
-## Project Structure
-
-```
-src/
-├── main.cpp
-└── WolfEngine/
-    ├── WolfEngine.hpp
-    ├── Core/
-    ├── Graphics/
-    └── Settings/
-```
-
----
-
 ## Your First Project
 
 Every WolfEngine project follows the same three-step structure:
