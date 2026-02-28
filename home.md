@@ -1,4 +1,4 @@
-A lightweight 2D game engine built for ESP32 with ST7735 TFT displays. Written in C++, designed for embedded hardware with limited RAM and no operating system.
+A lightweight 2D game engine built for ESP32 with TFT displays. Written in C++, designed for embedded hardware with limited RAM and no operating system.
 
 ---
 
@@ -30,24 +30,3 @@ A lightweight 2D game engine built for ESP32 with ST7735 TFT displays. Written i
 | 🔉  **[How to pew pew?](Audio)** | Make the buzzer go brr |
 
 ---
-
-## Screen Layout
-
-```
-┌────────────────┐  ← y = 0
-│                │
-│   Game Region  │  128 x 128 px
-│                │
-├────────────────┤  ← y = 128 (RENDER_UI_START_ROW)  <----- Setup by user
-│   UI Region    │  128 x 32 px
-└────────────────┘  ← y = 160
-```
-
-UI elements declared with `anchor = true` use Y coordinates relative to the UI region start. For example `y = 4` with anchor draws at screen pixel `132`.
-
----
-
-## License
-
-MIT License — free to use, modify, and distribute including commercially.  
-Credit is required — keep the copyright notice in your source or documentation.
