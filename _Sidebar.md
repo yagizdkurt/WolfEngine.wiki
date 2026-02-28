@@ -23,6 +23,7 @@
 # **🧩 Component System**
 - [📐 Transform](Transform)
 - [🖼️ Sprite Renderer](Sprite-Renderer)
+- [🎬 Animator](Animator)
 
 ---
 
