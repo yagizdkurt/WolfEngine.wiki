@@ -17,6 +17,7 @@
 - [📷 Camera](Camera)
 - [💾 Save/Load](Save/Load)
 - [🔊 Audio](Audio)
+- [🕐 Time & Timer](time&timer)
 
 ---
 
