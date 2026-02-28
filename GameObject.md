@@ -17,14 +17,10 @@ class Player : public GameObject {
 public:
     void Start() override {
         transform.position = { 64, 64 };
-        MainCamera().setTarget(this);
     }
 
     void Update() override {
-        if (Input().getButton(Button::A))
-            transform.position.x += 1;
-        if (Input().getButton(Button::B))
-            transform.position.x -= 1;
+
     }
 };
 
