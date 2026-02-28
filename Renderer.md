@@ -34,9 +34,9 @@ The screen is divided into two independent regions:
   ...                      │  Game region — cleared and redrawn every frame
 (x2, y2)                   ┘
 
-Row gameRegion.y2          ┐
-  ...                      │  UI region — only redrawn when dirty
-Row screenHeight-1         ┘
+                           ┐
+  Outside                  │  UI region — only redrawn when dirty
+                           ┘
 ```
 
 The game region is a configurable rectangle defined by `{ x1, y1, x2, y2 }` in [[Settings]]. The area below it is the UI region. The UI region retains its last drawn content until a UI element changes — at that point it is redrawn and a full screen flush occurs. This split means a static HUD costs almost nothing per frame in SPI bandwidth.
