@@ -8,7 +8,7 @@ Game Objects are the center of WolfEngine. They are the characters, enemies, man
 
 Like we said almost all of your managers/objects/enemies etc will be inheriting the gameobject. You can override `Start()` and `Update()` to implement your own systems inside the code.
 
-Example of a player starting at 64,64 pixels, camera following and moving:
+Example of a player starting at 64,64 pixels:
 
 ```cpp
 #include "WolfEngine/WolfEngine.hpp"
