@@ -31,6 +31,7 @@
 - [🗂️ How To Setup Graphics](How-To-Setup-Graphics)
 - [🎨 Palette](Palette)
 - [✏️ But How To Create Good Sprites!?](But-How-To-Create-Good-Sprites!?)
+- [🟥 Direct Accessing The Buffer](Buffer)
 
 ---
 
