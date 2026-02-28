@@ -4,25 +4,24 @@ The Renderer is an internal WolfEngine system. It manages the framebuffer, sprit
 
 This page explains how rendering works under the hood and how to add a custom display driver.
 
-❗ If you are looking on how to add graphics to your game this file is not for this. Check [[How To Setup Graphics]] ❗ 
+❗ If you are looking on how to add graphics to your game this file is not for this. Check [[How To Setup Graphics]] ❗
 
----
 
 ## How Rendering Works
 
 Every frame the renderer executes four steps in order:
 
 **1. Clear**
-The framebuffer is filled with `DEFAULT_BACKGROUND_PIXEL`. This erases everything drawn in the previous frame. See [[Settings]] to change the background color.
+If `cleanFramebufferEachFrame` is enabled in [[Settings]], the framebuffer is filled with `defaultBackgroundPixel`. This erases everything drawn in the previous frame. Disable this if you are managing the framebuffer manually and want to retain previous frame contents.
 
 **2. Draw Game Region**
-All sprite layers from `LAYER_BACKGROUND` through `LAYER_FX` are iterated in order. Each sprite's world position is converted to screen coordinates via the camera, clipped to the game region, and written pixel-by-pixel into the framebuffer. Transparent pixels (palette index 0) are skipped. Sprites outside the visible screen area are culled before drawing.
+If `spriteSystemEnabled` is enabled in [[Settings]], all sprite layers from `LAYER_BACKGROUND` through `LAYER_FX` are iterated in order. Each sprite's world position is converted to screen coordinates via the camera, clipped to the game region, and written pixel-by-pixel into the framebuffer. Transparent pixels (palette index 0) are skipped. Sprites outside the game region are culled before drawing.
 
 **3. Draw UI Region**
 The UI region is only redrawn when something has changed — this is the dirty flag system. If no UI element has been modified since the last frame this step is skipped entirely. See [[UI Manager]] for details.
 
 **4. Flush to Display**
-The framebuffer is sent to the display over SPI. If the UI was redrawn, the full screen is flushed in one transfer. If only the game region changed, only the top portion of the screen is sent — saving SPI bandwidth and keeping frame times lower.
+The framebuffer is sent to the display over SPI. If the UI was redrawn, the full screen is flushed in one transfer. If only the game region changed, only the game region rectangle is sent — saving SPI bandwidth and keeping frame times lower.
 
 ---
 
@@ -31,20 +30,18 @@ The framebuffer is sent to the display over SPI. If the UI was redrawn, the full
 The screen is divided into two independent regions:
 
 ```
-Row 0                      ┐
+(x1, y1)                   ┐
   ...                      │  Game region — cleared and redrawn every frame
-Row RENDER_UI_START_ROW-1  ┘
+(x2, y2)                   ┘
 
-Row RENDER_UI_START_ROW    ┐
+Row gameRegion.y2          ┐
   ...                      │  UI region — only redrawn when dirty
 Row screenHeight-1         ┘
 ```
 
-The game region is fully redrawn every frame. The UI region retains its last drawn content until a UI element changes — at that point it is redrawn and a full screen flush occurs. This split means a static HUD costs almost nothing per frame in SPI bandwidth.
+The game region is a configurable rectangle defined by `{ x1, y1, x2, y2 }` in [[Settings]]. The area below it is the UI region. The UI region retains its last drawn content until a UI element changes — at that point it is redrawn and a full screen flush occurs. This split means a static HUD costs almost nothing per frame in SPI bandwidth.
 
-See [[Settings]] to configure `RENDER_UI_START_ROW`.
-
----
+See [[Settings]] to configure `gameRegion`.
 
 ## Sprite Layers
 
@@ -52,15 +49,29 @@ Sprites are sorted into layers which are drawn in ascending order — layer 0 is
 
 See [[Render Layers]] for the full layer configuration.
 
----
 
 ## Rotation
 
 The renderer supports four rotation states per sprite — `R0`, `R90`, `R180`, `R270`. Rotation is applied per-pixel at draw time by remapping the source pixel index. There is no rotation matrix — it is index arithmetic, so it has minimal overhead.
 
+## Render Settings
+
+All rendering behaviour is configured in `WE_Settings.hpp`. Check [[Settings]] for more information.
+
 ---
 
-## Display Drivers
+## Advanced: Direct Framebuffer Access
+
+If you need pixel-level control, you can write directly to the framebuffer at any time:
+
+```cpp
+uint16_t* fb = RenderSys().getCanvas();
+fb[y * RENDER_SCREEN_WIDTH + x] = 0xFFFF;
+```
+
+This bypasses the sprite system entirely. See [Framebuffer Access](buffer) for full details and relevant render settings.
+
+## Advanced: Display Drivers
 
 The renderer is decoupled from the physical display through a `DisplayDriver` base class. The active driver is selected at compile time in [[Settings]]:
 
