@@ -1,4 +1,3 @@
-# Layers
 Layers are settings that user can change according to his/her game.
 
 ## RenderLayer
