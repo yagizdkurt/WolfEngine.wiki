@@ -39,6 +39,7 @@
 
 # **🖥️ UI System**
 - [🗂️ UI Manager](UI-Manager)
+- [📑 UI Panel](UI-Panel)
 - [🏷️ UI Label Element](UI-Label-Element)
 - [✏️ Custom UI Elements](Custom-UI-Elements)
 
