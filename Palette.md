@@ -2,27 +2,6 @@
 
 WolfEngine uses an indexed color system. Sprites do not store raw colors — they store palette indices. The renderer looks up the actual color from the palette at draw time. This keeps sprite data small, makes color swapping free, and fits naturally on hardware with limited RAM.
 
----
-
-## RGB565 Color Format
-
-All colors in WolfEngine are stored as 16-bit RGB565 values — the native format of the most TFT displays:
-
-```
-Bit 15-11 — Red   (5 bits, 0–31)
-Bit 10-5  — Green (6 bits, 0–63)
-Bit  4-0  — Blue  (5 bits, 0–31)
-```
-
-To convert from standard RGB888:
-```cpp
-uint16_t rgb565 = ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3);
-```
-
-> **Display note:** Colors can look different on the physical TFT compared to a PC monitor, especially greens and blues. Always test on the actual display.
-
----
-
 ## How Palettes Work
 
 Each palette is an array of exactly **32 RGB565 color entries** stored as `constexpr` in flash — zero RAM cost.
@@ -36,15 +15,11 @@ Palette[8]: 0xF800 → Pure red
 
 This indirection is what makes palette swapping free — changing the palette pointer costs nothing at runtime.
 
----
-
 ## Index 0 — Transparent
 
 **Index 0 is always reserved as transparent across all palettes.** When the renderer encounters a pixel with index 0, it skips that pixel entirely and lets whatever is on the layer below show through. The RGB565 value stored at index 0 is never drawn.
 
 Never use index 0 as a visible color in any palette or sprite.
-
----
 
 ## Built-in Palettes
 
@@ -60,8 +35,6 @@ Include all built-in palettes with a single line:
 ```cpp
 #include "WolfEngine/Graphics/ColorPalettes/WE_Palettes.hpp"
 ```
-
----
 
 ## Color Enums
 
@@ -88,6 +61,12 @@ For UI labels, use the enum directly as the color index:
 static UILabelState hpState = { "HP: 100", PL_GS_White, PALETTE_GRAYSCALE };
 ```
 
+You can set colors anywhere using palette + enum combination like:
+
+```cpp
+PALETTE_SUNSET[PL_SS_WarmYellow]
+```
+
 ---
 
 ## Palette Swapping
@@ -107,6 +86,25 @@ Common uses:
 - **Damage flash** — swap to a bright palette on hit, restore next frame
 - **Day/night cycle** — swap all sprites to a darker, cooler palette at night
 - **Team colors** — same unit sprite, different palette per team
+
+---
+
+## RGB565 Color Format
+
+All colors in WolfEngine are stored as 16-bit RGB565 values — the native format of the most TFT displays:
+
+```
+Bit 15-11 — Red   (5 bits, 0–31)
+Bit 10-5  — Green (6 bits, 0–63)
+Bit  4-0  — Blue  (5 bits, 0–31)
+```
+
+To convert from standard RGB888:
+```cpp
+uint16_t rgb565 = ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3);
+```
+
+> **Display note:** Colors can look different on the physical TFT compared to a PC monitor, especially greens and blues. Always test on the actual display.
 
 ---
 
