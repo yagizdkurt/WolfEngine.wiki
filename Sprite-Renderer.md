@@ -53,12 +53,13 @@ SpriteRenderer(owner, sprite, palette, layer)
 
 class Player : public GameObject {
 public:
-    SpriteRenderer spriteRenderer = SpriteRenderer(this, &SPRITE_PLAYER, PALETTE_WARM, LAYER_PLAYER);
+    SpriteRenderer spriteRenderer = SpriteRenderer(this, &SPRITE_PLAYER, PALETTE_WARM, 1);
 };
 ```
 
 The SpriteRenderer registers with the renderer on construction and unregisters on destruction — you never manage this manually.
 
+> **Note:** You can use your defined renderlayers with static cast. Check [[Render Layers]] for more information.
 ---
 
 ## Pixel Data Format
