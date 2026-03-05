@@ -5,12 +5,9 @@ Layers are settings that user can change according to his/her game.
 
 Render layers control the draw order of sprites. Layers are drawn in ascending order — layer 0 is drawn first (bottom), the highest layer is drawn last (top). See [[Renderer]] for how layers fit into the rendering pipeline.
 
----
-
 ## ColliderLayer
 
 `CollisionLayer` defines the **collision categories** of game objects. Each layer is a **bitmask**, allowing fast layer-to-layer collision checks using bitwise operations.
-
 
 ## Default Layers
 
@@ -23,9 +20,18 @@ enum class RenderLayer {
     FX         = 4,
     MAX_LAYERS   // always last — automatically equals layer count
 };
-```
 
----
+enum class CollisionLayer : uint16_t {
+    DEFAULT    = 1 << 0,
+    Player     = 1 << 1,
+    Enemy      = 1 << 2,
+    Wall       = 1 << 3,
+    Trigger    = 1 << 4,
+    Projectile = 1 << 5
+    // user can add more
+};
+
+```
 
 ## Usage
 
@@ -36,8 +42,6 @@ SpriteRenderer sr = SpriteRenderer(this, &playerSprite, PALETTE_WARM, static_cas
 ```
 
 See [[Sprite Renderer]] for more details.
-
----
 
 ## Customizing Layers
 
@@ -56,12 +60,9 @@ for bitmask layers do not add MAX_LAYERS
 ```cpp
 enum class CollisionLayer : uint16_t {
     DEFAULT    = 1 << 0,
-    Player     = 1 << 1,
-    Enemy      = 1 << 2,
-    Wall       = 1 << 3,
-    Trigger    = 1 << 4,
-    Projectile = 1 << 5
-    // user can add more
+    Big Shac   = 1 << 1,
+    Sputni     = 1 << 2,
+    Cgurna     = 1 << 3,
 };
 ```
 
