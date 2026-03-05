@@ -59,7 +59,7 @@ public:
 
 The SpriteRenderer registers with the renderer on construction and unregisters on destruction — you never manage this manually.
 
-> **Note:** You can use your defined renderlayers with static cast. Check [[Render Layers]] for more information.
+> **Note:** You can use your defined renderlayers with static cast. Check [[Layers]] for more information.
 ---
 
 ## Pixel Data Format
